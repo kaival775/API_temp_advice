@@ -27,6 +27,11 @@ form.addEventListener('submit', (event) => {
     event.preventDefault(); 
     const selectedCity = select.value; 
     
+    if (!selectedCity || selectedCity === '') {
+        alert('Välj en stad först!');
+        return;
+    }
+    
     console.log('Vald stad:', selectedCity);
     if (selectedCity == 'gbg') {
         lat = 57.708870;
@@ -40,6 +45,9 @@ form.addEventListener('submit', (event) => {
     } else if (selectedCity == 'porto'){
         lat = 41.14961;
         long = -8.61099
+    } else {
+        alert('Ogiltig stad vald!');
+        return;
     }
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m`;
