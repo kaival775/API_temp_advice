@@ -4,6 +4,8 @@ const currentContainer = document.querySelector('.current h2');
 const advice = document.querySelector('.advice');
 const imageContainer = document.querySelector('.tempColor');
 
+const Btn = document.querySelector('.SOKBTN');
+
 // TM = tomorrow, DA = day after tomorrow
 const TM = document.querySelector('.TM');
 const DA = document.querySelector('.DA');
@@ -52,6 +54,8 @@ form.addEventListener('submit', (event) => {
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m`;
     
+    Btn.textContent = 'Laddar...';
+    Btn.disabled = true;
     
     fetch(url)
     .then((response) => {
@@ -101,6 +105,9 @@ form.addEventListener('submit', (event) => {
         updateContent(lowHourlyContainerDA, lowestTempDA)
         let highestTempDA = Math.max(...tomorrowArray);
         updateContent(highHourlyContainerDA, highestTempDA)
+        
+        Btn.textContent = 'SÖK';
+        Btn.disabled = false;
     });
 });
 
